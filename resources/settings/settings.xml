@@ -1,6 +1,19 @@
 <settings>
- 
-
+<!--
+  <setting
+                propertyKey="@Properties.settingsUrl"
+                title="@Strings.settingsUrl">
+                <settingConfig type="alphaNumeric"/>
+    </setting>
+    -->
+<setting
+            propertyKey="@Properties.fieldNB"
+            title="@Strings.fieldNB">  
+                <settingConfig type="list">
+                    <listEntry value="6">@Strings.fieldNB6</listEntry>
+                    <listEntry value="8">@Strings.fieldNB8</listEntry>
+                </settingConfig>
+        </setting>
  <setting
                 propertyKey="@Properties.field1"
                 title="@Strings.field1">
@@ -25,6 +38,14 @@
                     <listEntry value="17">@Strings.eucdata17</listEntry>
                     <listEntry value="18">@Strings.eucdata18</listEntry>
                     <listEntry value="19">@Strings.eucdata19</listEntry>
+                    <listEntry value="20">@Strings.eucdata20</listEntry>
+                    <listEntry value="21">@Strings.eucdata21</listEntry>
+                    <listEntry value="22">@Strings.eucdata22</listEntry>
+                    <listEntry value="23">@Strings.eucdata23</listEntry>
+                    <listEntry value="24">@Strings.eucdata24</listEntry>
+                    <listEntry value="25">@Strings.eucdata25</listEntry>
+                    <listEntry value="26">@Strings.eucdata26</listEntry>
+                    <listEntry value="27">@Strings.eucdata27</listEntry>
                     
                 </settingConfig>
             </setting>
@@ -52,6 +73,14 @@
                     <listEntry value="17">@Strings.eucdata17</listEntry>
                     <listEntry value="18">@Strings.eucdata18</listEntry>
                     <listEntry value="19">@Strings.eucdata19</listEntry>
+                    <listEntry value="20">@Strings.eucdata20</listEntry>
+                    <listEntry value="21">@Strings.eucdata21</listEntry>
+                    <listEntry value="22">@Strings.eucdata22</listEntry>
+                    <listEntry value="23">@Strings.eucdata23</listEntry>
+                    <listEntry value="24">@Strings.eucdata24</listEntry>
+                    <listEntry value="25">@Strings.eucdata25</listEntry>
+                    <listEntry value="26">@Strings.eucdata26</listEntry>
+                    <listEntry value="27">@Strings.eucdata27</listEntry>
                     
                 </settingConfig>
             </setting>
@@ -79,7 +108,14 @@
                     <listEntry value="17">@Strings.eucdata17</listEntry>
                     <listEntry value="18">@Strings.eucdata18</listEntry>
                     <listEntry value="19">@Strings.eucdata19</listEntry>
-                    
+                    <listEntry value="20">@Strings.eucdata20</listEntry>
+                    <listEntry value="21">@Strings.eucdata21</listEntry>
+                    <listEntry value="22">@Strings.eucdata22</listEntry>
+                    <listEntry value="23">@Strings.eucdata23</listEntry>
+                    <listEntry value="24">@Strings.eucdata24</listEntry>
+                    <listEntry value="25">@Strings.eucdata25</listEntry>
+                    <listEntry value="26">@Strings.eucdata26</listEntry>
+                    <listEntry value="27">@Strings.eucdata27</listEntry>                    
                 </settingConfig>
             </setting>
             <setting
@@ -106,6 +142,14 @@
                     <listEntry value="17">@Strings.eucdata17</listEntry>
                     <listEntry value="18">@Strings.eucdata18</listEntry>
                     <listEntry value="19">@Strings.eucdata19</listEntry>
+                    <listEntry value="20">@Strings.eucdata20</listEntry>
+                    <listEntry value="21">@Strings.eucdata21</listEntry>
+                    <listEntry value="22">@Strings.eucdata22</listEntry>
+                    <listEntry value="23">@Strings.eucdata23</listEntry>
+                    <listEntry value="24">@Strings.eucdata24</listEntry>
+                    <listEntry value="25">@Strings.eucdata25</listEntry>
+                    <listEntry value="26">@Strings.eucdata26</listEntry>
+                    <listEntry value="27">@Strings.eucdata27</listEntry>
                    
                 </settingConfig>
             </setting>
@@ -133,6 +177,14 @@
                     <listEntry value="17">@Strings.eucdata17</listEntry>
                     <listEntry value="18">@Strings.eucdata18</listEntry>
                     <listEntry value="19">@Strings.eucdata19</listEntry>
+                    <listEntry value="20">@Strings.eucdata20</listEntry>
+                    <listEntry value="21">@Strings.eucdata21</listEntry>
+                    <listEntry value="22">@Strings.eucdata22</listEntry>
+                    <listEntry value="23">@Strings.eucdata23</listEntry>
+                    <listEntry value="24">@Strings.eucdata24</listEntry>
+                    <listEntry value="25">@Strings.eucdata25</listEntry>
+                    <listEntry value="26">@Strings.eucdata26</listEntry>
+                    <listEntry value="27">@Strings.eucdata27</listEntry>
                    
                 </settingConfig>
             </setting>
@@ -160,9 +212,181 @@
                     <listEntry value="17">@Strings.eucdata17</listEntry>
                     <listEntry value="18">@Strings.eucdata18</listEntry>
                     <listEntry value="19">@Strings.eucdata19</listEntry>
+                    <listEntry value="20">@Strings.eucdata20</listEntry>
+                    <listEntry value="21">@Strings.eucdata21</listEntry>
+                    <listEntry value="22">@Strings.eucdata22</listEntry>
+                    <listEntry value="23">@Strings.eucdata23</listEntry>
+                    <listEntry value="24">@Strings.eucdata24</listEntry>
+                    <listEntry value="25">@Strings.eucdata25</listEntry>
+                    <listEntry value="26">@Strings.eucdata26</listEntry>
+                    <listEntry value="27">@Strings.eucdata27</listEntry>
                     
                 </settingConfig>
             </setting>
+            <setting
+                propertyKey="@Properties.field7"
+                title="@Strings.field7">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.eucdata0</listEntry>
+                    <listEntry value="1">@Strings.eucdata1</listEntry>
+                    <listEntry value="2">@Strings.eucdata2</listEntry>
+                    <listEntry value="3">@Strings.eucdata3</listEntry>
+                    <listEntry value="4">@Strings.eucdata4</listEntry>
+                    <listEntry value="5">@Strings.eucdata5</listEntry>
+                    <listEntry value="6">@Strings.eucdata6</listEntry>
+                    <listEntry value="7">@Strings.eucdata7</listEntry>
+					<listEntry value="8">@Strings.eucdata8</listEntry>
+                    <listEntry value="9">@Strings.eucdata9</listEntry>
+                    <listEntry value="10">@Strings.eucdata10</listEntry>
+                    <listEntry value="11">@Strings.eucdata11</listEntry>
+                    <listEntry value="12">@Strings.eucdata12</listEntry>
+                    <listEntry value="13">@Strings.eucdata13</listEntry>
+                    <listEntry value="14">@Strings.eucdata14</listEntry>
+                    <listEntry value="15">@Strings.eucdata15</listEntry>
+					<listEntry value="16">@Strings.eucdata16</listEntry>
+                    <listEntry value="17">@Strings.eucdata17</listEntry>
+                    <listEntry value="18">@Strings.eucdata18</listEntry>
+                    <listEntry value="19">@Strings.eucdata19</listEntry>
+                    <listEntry value="20">@Strings.eucdata20</listEntry>
+                    <listEntry value="21">@Strings.eucdata21</listEntry>
+                    <listEntry value="22">@Strings.eucdata22</listEntry>
+                    <listEntry value="23">@Strings.eucdata23</listEntry>
+                    <listEntry value="24">@Strings.eucdata24</listEntry>
+                    <listEntry value="25">@Strings.eucdata25</listEntry>
+                    <listEntry value="26">@Strings.eucdata26</listEntry>
+                    <listEntry value="27">@Strings.eucdata27</listEntry>
+                    
+                </settingConfig>
+            </setting>
+            <setting
+                propertyKey="@Properties.field8"
+                title="@Strings.field8">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.eucdata0</listEntry>
+                    <listEntry value="1">@Strings.eucdata1</listEntry>
+                    <listEntry value="2">@Strings.eucdata2</listEntry>
+                    <listEntry value="3">@Strings.eucdata3</listEntry>
+                    <listEntry value="4">@Strings.eucdata4</listEntry>
+                    <listEntry value="5">@Strings.eucdata5</listEntry>
+                    <listEntry value="6">@Strings.eucdata6</listEntry>
+                    <listEntry value="7">@Strings.eucdata7</listEntry>
+					<listEntry value="8">@Strings.eucdata8</listEntry>
+                    <listEntry value="9">@Strings.eucdata9</listEntry>
+                    <listEntry value="10">@Strings.eucdata10</listEntry>
+                    <listEntry value="11">@Strings.eucdata11</listEntry>
+                    <listEntry value="12">@Strings.eucdata12</listEntry>
+                    <listEntry value="13">@Strings.eucdata13</listEntry>
+                    <listEntry value="14">@Strings.eucdata14</listEntry>
+                    <listEntry value="15">@Strings.eucdata15</listEntry>
+					<listEntry value="16">@Strings.eucdata16</listEntry>
+                    <listEntry value="17">@Strings.eucdata17</listEntry>
+                    <listEntry value="18">@Strings.eucdata18</listEntry>
+                    <listEntry value="19">@Strings.eucdata19</listEntry>
+                    <listEntry value="20">@Strings.eucdata20</listEntry>
+                    <listEntry value="21">@Strings.eucdata21</listEntry>
+                    <listEntry value="22">@Strings.eucdata22</listEntry>
+                    <listEntry value="23">@Strings.eucdata23</listEntry>
+                    <listEntry value="24">@Strings.eucdata24</listEntry>
+                    <listEntry value="25">@Strings.eucdata25</listEntry>
+                    <listEntry value="26">@Strings.eucdata26</listEntry>
+                    <listEntry value="27">@Strings.eucdata27</listEntry>
+                    
+                </settingConfig>
+            </setting>
+            <setting
+            propertyKey="@Properties.displayNorth"
+            title="@Strings.displayNorth">
+                <settingConfig
+                    type="boolean"
+                />
+            </setting>
+            <setting
+            propertyKey="@Properties.displayWind"
+            title="@Strings.displayWind">
+                <settingConfig
+                    type="boolean"
+                />
+            </setting>
+            <setting
+            propertyKey="@Properties.vibeIntensity"
+            title="@Strings.vibeIntensity">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="100"
+            />
+        </setting>
+          <setting
+            propertyKey="@Properties.motorbikeHeadset"
+            title="@Strings.motorbikeHeadset">
+            <settingConfig
+                type="boolean"
+            />
+        </setting>
+        <setting
+            propertyKey="@Properties.convertToFahrenheit"
+            title="@Strings.convertToFahrenheit">
+            <settingConfig
+                type="boolean"
+            />
+        </setting>
+         <setting
+            propertyKey="@Properties.useRadar"
+            title="@Strings.useRadar">
+                <settingConfig
+                    type="boolean"
+                />
+            </setting>
+         <setting
+            propertyKey="@Properties.variaFarAlarmDistThr"
+            title="@Strings.variaFarAlarmDistThr">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="150"
+            />
+        </setting>
+         <setting
+            propertyKey="@Properties.variaCloseAlarmDistThr"
+            title="@Strings.variaCloseAlarmDistThr">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="150"
+            />
+        </setting>
+        <setting
+            propertyKey="@Properties.dataSource"
+            title="@Strings.dataSource">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.dataSource0</listEntry>
+                    <listEntry value="1">@Strings.dataSource1</listEntry>
+                    <listEntry value="2">@Strings.dataSource2</listEntry>
+                    <listEntry value="3">@Strings.dataSource3</listEntry>
+                </settingConfig>
+        </setting>
+        <setting
+            propertyKey="@Properties.wheelLifeUrl"
+            title="@Strings.wheelLifeUrl"
+            prompt="@Strings.wheelLifeUrlPrompt">
+                <settingConfig type="alphaNumeric"/>
+        </setting>
+        <setting
+            propertyKey="@Properties.useEngo"
+            title="@Strings.useEngo">
+                <settingConfig
+                    type="boolean"
+                />
+        </setting>
+        <setting
+                propertyKey="@Properties.engoTouch"
+                title="@Strings.engoTouch">
+                <settingConfig type="list">
+                    <listEntry value="0">@Strings.engoTouch0</listEntry>
+                    <listEntry value="1">@Strings.engoTouch1</listEntry>                    
+                </settingConfig>
+            </setting>
+         
 <!--
             <setting
                 propertyKey="@Properties.resumeDectectionMethod"
@@ -174,8 +398,8 @@
             </setting>
             -->
             <setting
-            propertyKey="@Properties.profile"
-            title="@Strings.profile">  
+            propertyKey="@Properties.defaultProfile"
+            title="@Strings.defaultProfile">  
                 <settingConfig type="list">
                     <listEntry value="1">@Strings.profile1</listEntry>
                     <listEntry value="2">@Strings.profile2</listEntry>
@@ -196,22 +420,39 @@
                     <listEntry value="1">@Strings.wheelBrand1</listEntry>
                     <listEntry value="2">@Strings.wheelBrand2</listEntry>
                     <listEntry value="3">@Strings.wheelBrand3</listEntry>
+                    <listEntry value="4">@Strings.wheelBrand4</listEntry>
+                    <listEntry value="5">@Strings.wheelBrand5</listEntry>
+
+          
                     
                 </settingConfig>
             </setting>
-            
+            <setting
+            propertyKey="@Properties.convertToMiles_p1"
+            title="@Strings.convertToMiles_p1">
+            <settingConfig
+                type="boolean"
+            />
+            </setting>
                 <setting
                     propertyKey="@Properties.voltageCorrectionFactor_p1"
                     title="@Strings.voltageCorrectionFactor_p1">
                     <settingConfig
                         type="numeric"
                         min="0"
-                        max="2"
+                        max="3"
                         errorMessage="@Strings.ErrorMessage" />
                 </setting>
                 <setting
                     propertyKey="@Properties.begodeCF_p1"
                     title="@Strings.begodeCF_p1">
+                    <settingConfig
+                        type="boolean"
+                    />
+                </setting>
+                <setting
+                    propertyKey="@Properties.enableBeep_p1"
+                    title="@Strings.enableBeep_p1">
                     <settingConfig
                         type="boolean"
                     />
@@ -243,7 +484,7 @@
             <settingConfig
                 type="numeric"
                 min="0"
-                max="140"
+                max="200"
                 errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
@@ -252,7 +493,7 @@
             <settingConfig
                 type="numeric"
                 min="48"
-                max="136"
+                max="202"
                 errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
@@ -272,7 +513,16 @@
                 type="numeric"
                 min="0"
                 max="100"
-                errorMessage="@Strings.alarmThreshold_PWM_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
+        </setting>
+        <setting
+            propertyKey="@Properties.alarmThreshold2_PWM_p1"
+            title="@Strings.alarmThreshold2_PWM_p1">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="100"
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
             propertyKey="@Properties.alarmThreshold_speed_p1"
@@ -281,7 +531,7 @@
                 type="numeric"
                 min="0"
                 max="200"
-                errorMessage="@Strings.alarmThreshold_speed_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
             propertyKey="@Properties.alarmThreshold_temp_p1"
@@ -290,7 +540,16 @@
                 type="numeric"
                 min="0"
                 max="120"
-                errorMessage="@Strings.alarmThreshold_temp_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
+        </setting>
+        <setting
+            propertyKey="@Properties.minCellVolt_p1"
+            title="@Strings.minCellVolt_p1">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="3.5"
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
 
         <setting
@@ -306,22 +565,38 @@
                     <listEntry value="1">@Strings.wheelBrand1</listEntry>
                     <listEntry value="2">@Strings.wheelBrand2</listEntry>
                     <listEntry value="3">@Strings.wheelBrand3</listEntry>
+                    <listEntry value="4">@Strings.wheelBrand4</listEntry>
+                    <listEntry value="5">@Strings.wheelBrand5</listEntry>
+
                     
                 </settingConfig>
             </setting>
-            
+            <setting
+            propertyKey="@Properties.convertToMiles_p2"
+            title="@Strings.convertToMiles_p2">
+            <settingConfig
+                type="boolean"
+            />
+             </setting>
                 <setting
                     propertyKey="@Properties.voltageCorrectionFactor_p2"
                     title="@Strings.voltageCorrectionFactor_p2">
                     <settingConfig
                         type="numeric"
                         min="0"
-                        max="2"
+                        max="3"
                         errorMessage="@Strings.ErrorMessage" />
                 </setting>
                 <setting
                     propertyKey="@Properties.begodeCF_p2"
                     title="@Strings.begodeCF_p2">
+                    <settingConfig
+                        type="boolean"
+                    />
+                </setting>
+                <setting
+                    propertyKey="@Properties.enableBeep_p2"
+                    title="@Strings.enableBeep_p2">
                     <settingConfig
                         type="boolean"
                     />
@@ -353,7 +628,7 @@
             <settingConfig
                 type="numeric"
                 min="0"
-                max="140"
+                max="200"
                 errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
@@ -362,7 +637,7 @@
             <settingConfig
                 type="numeric"
                 min="48"
-                max="136"
+                max="202"
                 errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
@@ -382,7 +657,16 @@
                 type="numeric"
                 min="0"
                 max="100"
-                errorMessage="@Strings.alarmThreshold_PWM_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
+        </setting>
+        <setting
+            propertyKey="@Properties.alarmThreshold2_PWM_p2"
+            title="@Strings.alarmThreshold2_PWM_p2">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="100"
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
             propertyKey="@Properties.alarmThreshold_speed_p2"
@@ -391,7 +675,7 @@
                 type="numeric"
                 min="0"
                 max="200"
-                errorMessage="@Strings.alarmThreshold_speed_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
             propertyKey="@Properties.alarmThreshold_temp_p2"
@@ -400,7 +684,16 @@
                 type="numeric"
                 min="0"
                 max="120"
-                errorMessage="@Strings.alarmThreshold_temp_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
+        </setting>
+        <setting
+            propertyKey="@Properties.minCellVolt_p2"
+            title="@Strings.minCellVolt_p2">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="3.5"
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
 
 
@@ -417,22 +710,37 @@
                     <listEntry value="1">@Strings.wheelBrand1</listEntry>
                     <listEntry value="2">@Strings.wheelBrand2</listEntry>
                     <listEntry value="3">@Strings.wheelBrand3</listEntry>
-                    
+                    <listEntry value="4">@Strings.wheelBrand4</listEntry>
+                    <listEntry value="5">@Strings.wheelBrand5</listEntry>
+
                 </settingConfig>
             </setting>
-            
+            <setting
+            propertyKey="@Properties.convertToMiles_p3"
+            title="@Strings.convertToMiles_p3">
+            <settingConfig
+                type="boolean"
+            />
+            </setting>
                 <setting
                     propertyKey="@Properties.voltageCorrectionFactor_p3"
                     title="@Strings.voltageCorrectionFactor_p3">
                     <settingConfig
                         type="numeric"
                         min="0"
-                        max="2"
+                        max="3"
                         errorMessage="@Strings.ErrorMessage" />
                 </setting>
                 <setting
                     propertyKey="@Properties.begodeCF_p3"
                     title="@Strings.begodeCF_p3">
+                    <settingConfig
+                        type="boolean"
+                    />
+                </setting>
+                <setting
+                    propertyKey="@Properties.enableBeep_p3"
+                    title="@Strings.enableBeep_p3">
                     <settingConfig
                         type="boolean"
                     />
@@ -464,7 +772,7 @@
             <settingConfig
                 type="numeric"
                 min="0"
-                max="140"
+                max="200"
                 errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
@@ -473,7 +781,7 @@
             <settingConfig
                 type="numeric"
                 min="48"
-                max="136"
+                max="202"
                 errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
@@ -493,7 +801,16 @@
                 type="numeric"
                 min="0"
                 max="100"
-                errorMessage="@Strings.alarmThreshold_PWM_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
+        </setting>
+        <setting
+            propertyKey="@Properties.alarmThreshold2_PWM_p3"
+            title="@Strings.alarmThreshold2_PWM_p3">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="100"
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
             propertyKey="@Properties.alarmThreshold_speed_p3"
@@ -502,7 +819,7 @@
                 type="numeric"
                 min="0"
                 max="200"
-                errorMessage="@Strings.alarmThreshold_speed_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
         <setting
             propertyKey="@Properties.alarmThreshold_temp_p3"
@@ -511,7 +828,16 @@
                 type="numeric"
                 min="0"
                 max="120"
-                errorMessage="@Strings.alarmThreshold_temp_ErrorMessage" />
+                errorMessage="@Strings.ErrorMessage" />
+        </setting>
+        <setting
+            propertyKey="@Properties.minCellVolt_p3"
+            title="@Strings.minCellVolt_p3">
+            <settingConfig
+                type="numeric"
+                min="0"
+                max="3.5"
+                errorMessage="@Strings.ErrorMessage" />
         </setting>
 
 <setting

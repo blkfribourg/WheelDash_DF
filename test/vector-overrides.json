@@ -1,0 +1,46 @@
+{
+  "$comment": "Fields of the shared EUC vectors this data field deliberately does not check, with the reason. Key: vector id, or brand/* for a whole brand; field \"*\" skips the vector. Deliberate gaps only - a decoding bug must stay a failing test. Generate with: node ../WheelDash/tools/gen-vector-tests.mjs .",
+  "inmotion2/*": {
+    "tiltback": "the data field does not read InMotion settings"
+  },
+  "inmotion2/p6-live": {
+    "pwm": "V9/V11Y/V13/V14/P6 layout: PWM sits past byte 20, beyond what a 23-byte MTU notification delivers; computed instead (as in the app)"
+  },
+  "inmotion2/v13-live": {
+    "pwm": "V9/V11Y/V13/V14/P6 layout: PWM sits past byte 20, beyond what a 23-byte MTU notification delivers; computed instead (as in the app)"
+  },
+  "inmotion2/v9-capture": {
+    "pwm": "V9/V11Y/V13/V14/P6 layout: PWM sits past byte 20, beyond what a 23-byte MTU notification delivers; computed instead (as in the app)"
+  },
+  "inmotion2/v13-capture": {
+    "pwm": "V9/V11Y/V13/V14/P6 layout: PWM sits past byte 20, beyond what a 23-byte MTU notification delivers; computed instead (as in the app)"
+  },
+  "inmotion2/v14-capture": {
+    "pwm": "V9/V11Y/V13/V14/P6 layout: PWM sits past byte 20, beyond what a 23-byte MTU notification delivers; computed instead (as in the app)"
+  },
+  "inmotion2/v11y-capture": {
+    "pwm": "V9/V11Y/V13/V14/P6 layout: PWM sits past byte 20, beyond what a 23-byte MTU notification delivers; computed instead (as in the app)"
+  },
+  "inmotion2/v12s-capture": {
+    "pwm": "V9/V11Y/V13/V14/P6 layout: PWM sits past byte 20, beyond what a 23-byte MTU notification delivers; computed instead (as in the app)"
+  },
+  "inmotion2/p6-capture": {
+    "pwm": "V9/V11Y/V13/V14/P6 layout: PWM sits past byte 20, beyond what a 23-byte MTU notification delivers; computed instead (as in the app)"
+  },
+  "inmotion2/v11-capture-old-firmware": {
+    "pwm": "brand 4 is V11 fw1.4+ / V12 (its setting says so): it reads PWM at payload 8, the newer layout; this main board 1.1.64 frame carries no PWM (as in the app)"
+  },
+  "begode/*": {
+    "pwm": "frame 7 true PWM not decoded (pending decision, as in the app)",
+    "pedalMode": "the data field does not read Begode settings",
+    "tiltback": "the data field does not read Begode settings"
+  },
+  "begode/a2-miles-moving": {
+    "speed": "PENDING DECISION: wheel set to miles (frame B bit 0) not converted to km",
+    "tripDistance": "PENDING DECISION: wheel set to miles (frame B bit 0) not converted to km",
+    "totalDistance": "PENDING DECISION: wheel set to miles (frame B bit 0) not converted to km"
+  },
+  "kingsong/*": {
+    "tiltback": "the data field does not read KingSong speed settings"
+  }
+}

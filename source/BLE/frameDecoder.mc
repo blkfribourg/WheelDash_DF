@@ -1,6 +1,7 @@
 import Toybox.Lang;
 using Toybox.BluetoothLowEnergy as Ble;
-
+using Toybox.System;
+using Toybox.Application.Storage;
 module frameDecoder {
   function init() {
     if (eucData.wheelBrand == 0) {
@@ -11,6 +12,9 @@ module frameDecoder {
     }
     if (eucData.wheelBrand == 2 || eucData.wheelBrand == 3) {
       return new KingsongDecoder();
+    }
+    if (eucData.wheelBrand == 4 || eucData.wheelBrand == 5) {
+      return new IMV2Decoder();
     } else {
       return null;
     }
@@ -24,11 +28,9 @@ class GwDecoder {
         // process frame and guess type
         if (frame[18].toNumber() == 0) {
           // Frame A
-          //System.println("Frame A detected");
           processFrameA(frame);
         } else if (frame[18].toNumber() == 4) {
           // Frame B
-          //System.println("Frame B detected");
           processFrameB(frame);
         }
       }
@@ -36,11 +38,14 @@ class GwDecoder {
   }
 
   // adapted from wheellog
+  const STATE_UNKNOWN = 0;
+  const STATE_COLLECTING = 1;
+  const STATE_DONE = 2;
   var oldc;
   var frame as ByteArray?;
-  var state = "unknown";
+  var state = STATE_UNKNOWN;
   function checkChar(c) {
-    if (state.equals("collecting") && frame != null) {
+    if (state == STATE_COLLECTING && frame != null) {
       frame.add(c);
       oldc = c;
 
@@ -50,13 +55,28 @@ class GwDecoder {
         (size == 20 && c.toNumber() != 24) ||
         (size > 20 && size <= 24 && c.toNumber() != 90)
       ) {
-        state = "unknown";
+        state = STATE_UNKNOWN;
         return false;
       }
 
       if (size == 24) {
-        state = "done";
+        state = STATE_DONE;
         return true;
+      }
+
+      // Begode firmware emits short garbage packets "55 AA 5A" and
+      // "55 AA 5A 5A" between real frames: resync on the embedded header,
+      // otherwise the frame that follows is swallowed. (WheelLog does the same.)
+      if (
+        (size == 5 && frame[2] == 0x5a && frame[3] == 0x55 && frame[4] == 0xaa) ||
+        (size == 6 &&
+          frame[2] == 0x5a &&
+          frame[3] == 0x5a &&
+          frame[4] == 0x55 &&
+          frame[5] == 0xaa)
+      ) {
+        frame = [0x55, 0xaa]b;
+        return false;
       }
     } else {
       if (oldc != null && oldc.toNumber() == 85 && c.toNumber() == 170) {
@@ -64,7 +84,7 @@ class GwDecoder {
         frame = new [0]b;
         frame.add(85);
         frame.add(170);
-        state = "collecting";
+        state = STATE_COLLECTING;
       }
       oldc = c;
     }
@@ -86,16 +106,15 @@ class GwDecoder {
 
 class VeteranDecoder {
   function calculateCRC32(rawData, offset, crcLastIndex) {
-    var crc = 0xffffffff;
+    var crc = 0xffffffffl;
     for (var i = 0; i < crcLastIndex; i++) {
-      // https://stackoverflow.com/questions/5253194/implementing-logical-right-shift-in-c
-      var mask_8 = ~(-1 << 8) << (32 - 8);
-      var crc_shifted_8 = ~mask_8 & ((crc >> 8) | mask_8);
-
-      crc = crc_shifted_8 ^ crc32Table[(crc & 0xff) ^ rawData[i + offset]];
+      crc =
+        (crc >> 8) ^
+        (crc32Table[((crc & 0xff) ^ rawData[i + offset]).toNumber()] &
+          0xffffffffl);
     }
     crc ^= 0xffffffff;
-    return crc;
+    return crc.toNumber();
   }
 
   var crc32Table = [
@@ -154,34 +173,52 @@ class VeteranDecoder {
   }
 
   // adapted from wheellog
+  const STATE_UNKNOWN = 0;
+  const STATE_COLLECTING = 1;
+  const STATE_DONE = 2;
+  const STATE_LENSEARCH = 3;
+  // Safety cap mirroring the Amazfit-port LKDecoder's MAX_FRAME_SIZE: an
+  // unrecognized protocol variant (e.g. a newer Leaperkim model) can desync
+  // this state machine so it never hits a checkpoint mismatch or len+3,
+  // otherwise growing frame without bound for the rest of the connection.
+  const MAX_FRAME_SIZE = 256;
   var old1 = 0;
   var old2 = 0;
   var len = 0;
-
+  var usingCrc = false;
   var frame as ByteArray?;
-  var state = "unknown";
+  var state = STATE_UNKNOWN;
   function checkChar(c) {
-    if (state.equals("collecting") && frame != null) {
+    if (state == STATE_COLLECTING && frame != null) {
       var size = frame.size();
 
+      if (size >= MAX_FRAME_SIZE) {
+        reset();
+        return false;
+      }
+
+      // WheelLog's garbage check for the old checksum-less frames only: on CRC
+      // frames byte 22 is a live field, and the check dropped valid frames.
       if (
-        ((size == 22 || size == 30) && c.toNumber() != 0) ||
-        (size == 23 && (c & 0xfe).toNumber() != 0) ||
-        (size == 31 && (c & 0xfc).toNumber() != 0)
+        !(len > 38 || usingCrc) &&
+        ((size == 22 && c != 0x00) ||
+          (size == 30 && !(c == 0x00 || c == 0x07)) ||
+          (size == 23 && (c & 0xfe) != 0x00))
       ) {
-        state = "done";
+        state = STATE_DONE;
         reset();
         return false;
       }
       frame.add(c);
       if (size == len + 3) {
-        state = "done";
+        state = STATE_DONE;
         reset();
-        if (len > 38) {
+        if (len > 38 || usingCrc) {
           // new format with crc32
           var calc_crc = calculateCRC32(frame, 0, len);
           var provided_crc = UInt32FromBytesBE(frame, len);
           if (calc_crc == provided_crc) {
+            usingCrc = true;
             return true;
           } else {
             return false;
@@ -190,10 +227,16 @@ class VeteranDecoder {
         return true;
       }
       // break;
-    } else if (state.equals("lensearch")) {
+    } else if (state == STATE_LENSEARCH) {
       frame.add(c);
       len = c & 0xff;
-      state = "collecting";
+      if (len > MAX_FRAME_SIZE - 4) {
+        // Implausible length byte -- refuse rather than collect toward a
+        // frame size that will never legitimately occur.
+        reset();
+        return false;
+      }
+      state = STATE_COLLECTING;
       old2 = old1;
       old1 = c;
       //break;
@@ -207,7 +250,7 @@ class VeteranDecoder {
         frame.add(220);
         frame.add(90);
         frame.add(92);
-        state = "lensearch";
+        state = STATE_LENSEARCH;
       } else if (c.toNumber() == 90 && old1.toNumber() == 220) {
         old2 = old1;
       } else {
@@ -220,60 +263,67 @@ class VeteranDecoder {
   function reset() {
     old1 = 0;
     old2 = 0;
-    state = "unknown";
+    state = STATE_UNKNOWN;
   }
 
   function processFrame(value) {
-    eucData.voltage =
-      value.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
-        :offset => 4,
-        :endianness => Lang.ENDIAN_BIG,
-      }) / 100.0;
-    eucData.speed =
-      value
-        .decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
-          :offset => 6,
+    // System.println("procFrame: " + value);
+    if (value.size() > 35) {
+      eucData.voltage =
+        value.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
+          :offset => 4,
           :endianness => Lang.ENDIAN_BIG,
-        })
-        .abs() / 10.0;
-    eucData.Phcurrent =
-      value.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
-        :offset => 16,
-        :endianness => Lang.ENDIAN_BIG,
-      }) / 10.0;
-    eucData.tripDistance =
-      (((value[8 + 2] & 0xff) << 24) |
-        ((value[8 + 3] & 0xff) << 16) |
-        ((value[8] & 0xff) << 8) |
-        (value[8 + 1] & 0xff)) /
-      1000.0;
-    eucData.totalDistance =
-      (((value[12 + 2] & 0xff) << 24) |
-        ((value[12 + 3] & 0xff) << 16) |
-        ((value[12] & 0xff) << 8) |
-        (value[12 + 1] & 0xff)) /
-      1000.0;
+        }) / 100.0;
+      eucData.speed =
+        value
+          .decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
+            :offset => 6,
+            :endianness => Lang.ENDIAN_BIG,
+          })
+          .abs() / 10.0;
+      eucData.Phcurrent =
+        value.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
+          :offset => 16,
+          :endianness => Lang.ENDIAN_BIG,
+        }) / 10.0;
+      eucData.tripDistance =
+        (((value[8 + 2] & 0xff) << 24) |
+          ((value[8 + 3] & 0xff) << 16) |
+          ((value[8] & 0xff) << 8) |
+          (value[8 + 1] & 0xff)) /
+        1000.0;
+      eucData.totalDistance =
+        (((value[12 + 2] & 0xff) << 24) |
+          ((value[12 + 3] & 0xff) << 16) |
+          ((value[12] & 0xff) << 8) |
+          (value[12 + 1] & 0xff)) /
+        1000.0;
 
-    /*
-    eucData.temperature =
-      value.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
-        :offset => 18,
-        :endianness => Lang.ENDIAN_BIG,
-      }) / 100.0;
-      */
-    //from eucWatch :
-    eucData.temperature = ((value[18] << 8) | value[19]) / 100;
-    // implement chargeMode/speedAlert/speedTiltback later
-    eucData.version =
-      value.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
-        :offset => 28,
-        :endianness => Lang.ENDIAN_BIG,
-      }) / 1000.0;
-    eucData.hPWM =
-      value.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
-        :offset => 34,
-        :endianness => Lang.ENDIAN_BIG,
-      }) / 100.0;
+      eucData.temperature =
+        value.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
+          :offset => 18,
+          :endianness => Lang.ENDIAN_BIG,
+        }) / 100.0;
+      // implement chargeMode/speedAlert/speedTiltback later
+      var previousVersion = eucData.version;
+      eucData.version = Math.floor(
+        value.decodeNumber(Lang.NUMBER_FORMAT_UINT16, {
+          :offset => 28,
+          :endianness => Lang.ENDIAN_BIG,
+        }) / 1000.0
+      ).toFloat();
+      if (previousVersion != eucData.version && eucData.version > 0) {
+        Storage.setValue("profile" + eucData.loadedProfile + "LKVersion", eucData.version);
+      }
+      // A magnitude, like the other brands (the sign follows travel direction).
+      eucData.hPWM =
+        value
+          .decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
+            :offset => 34,
+            :endianness => Lang.ENDIAN_BIG,
+          })
+          .abs() / 100.0;
+    }
   }
 }
 
@@ -291,6 +341,14 @@ class KingsongDecoder {
       0xaa, 0x55, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
       0x00, 0x00, 0x00, 0x00, 0x00, 0x14, 0x5a, 0x5a,
     ]b;
+  }
+
+  function isKnownModel(model) {
+    return (
+      eucData.KSwheels84v.indexOf(model) != -1 ||
+      eucData.KSwheels100v.indexOf(model) != -1 ||
+      eucData.KSwheels126v.indexOf(model) != -1
+    );
   }
 
   function processFrame(value) {
@@ -319,12 +377,17 @@ class KingsongDecoder {
             decode4bytes(value[6], value[7], value[8], value[9]) / 1000.0;
         }
         //eucData.current = decode2bytes(value[10], value[11]);
-        var KScurrent = (value[11] << 8) | value[10];
+        var KScurrent = ((value[11] & 0xff) << 8) | (value[10] & 0xff);
         if (32767 < KScurrent) {
           KScurrent = KScurrent - 65536;
         }
         eucData.current = KScurrent / 100.0;
-        eucData.temperature = decode2bytes(value[12], value[13]) / 100.0;
+        // Signed: read unsigned, a board at -5 C (0xFE0C) decoded as 650.36 C.
+        var KStemp = decode2bytes(value[12], value[13]);
+        if (32767 < KStemp) {
+          KStemp = KStemp - 65536;
+        }
+        eucData.temperature = KStemp / 100.0;
 
         if ((value[15] & 255) == 224) {
           var mMode = value[14]; // don't know what it is
@@ -334,7 +397,7 @@ class KingsongDecoder {
         // Distance/Time/Fan Data
         eucData.tripDistance =
           decode4bytes(value[2], value[3], value[4], value[5]) / 1000.0;
-        eucData.temperature2 = decode2bytes(value[14], value[15]) / 100.0;
+        //      eucData.temperature2 = decode2bytes(value[14], value[15]) / 100.0;
       } else if ((value[16] & 255) == 187) {
         // Name and Type data : Don't get why it's so "twisted" but OK ...
         var end;
@@ -358,14 +421,185 @@ class KingsongDecoder {
           //System.println("." + model + ".");
         }
 
-        eucData.model = model;
+        // A noisy reconnect can deliver a truncated name that parses to "KS"
+        // or "": keep an already identified model rather than lose its
+        // battery curve. An unknown model is still taken the first time.
+        if (isKnownModel(model) || !isKnownModel(eucData.model)) {
+          eucData.model = model;
+        }
       } else if ((value[16] & 255) == 0xf5) {
         //cpu load
-        eucData.cpuLoad = value[14];
+        //       eucData.cpuLoad = value[14];
         eucData.hPWM = value[15];
+        return false;
+      } else if ((value[16] & 255) == 0xf6) {
+        // Byte 4 is the battery % + 1, as the official app reads it. Anything
+        // outside 1..101 means the wheel isn't reporting one.
+        var soc = value[4] & 255;
+        eucData.ksWheelSoc = soc >= 1 && soc <= 101 ? soc - 1 : null;
         return false;
       }
     }
     return false;
+  }
+}
+
+// InMotion V2: wheelBrand 4 (V11 fw1.4, V12 HS/HT/PRO) and 5 (V9, V11Y, V12S,
+// V13, V14, P6), the two layouts of the WheelDash watch app, whose decoder this
+// follows.
+//
+// The wheel only sends what it is asked for. A data field has no timer, so the
+// requests are paced by the replies: each reply sends the next request, and
+// watchdog(), called from compute() about once a second, sends one again when a
+// reply was lost.
+//
+// Garmin delivers only the first 20 bytes of each frame: the BLE MTU is 23 and
+// InMotion wheels refuse a larger one (watch app). The checksum is never there,
+// and only the first payload bytes are: voltage, current and speed; PWM on the
+// V11/V12 layout; total distance in the statistics frame. Temperatures and the
+// wheel's battery % are past the cut. That is also why the requests use the
+// legacy (WheelLog) frames, flags 0x14, and not the official app's flags 0x16
+// ones: their routing pair makes the header 2 bytes longer, which leaves 13
+// payload bytes instead of 15. The wheels answer both.
+class IMV2Decoder {
+  var bleDelegate = null;
+  // In the official app's framing, as the Amazfit build and the watch app send
+  // them: flags 0x16, the routing pair 02 21 (app to main board), the command,
+  // the XOR checksum. Live data (reply 0x84) and statistics (reply 0x91).
+  var reqLive = [0xaa, 0xaa, 0x16, 0x03, 0x02, 0x21, 0x04, 0x32]b;
+  var reqStats = [0xaa, 0xaa, 0x16, 0x03, 0x02, 0x21, 0x11, 0x27]b;
+  // One request in STATS_EVERY asks for the statistics (total distance).
+  const STATS_EVERY = 48;
+  const REPLY_TIMEOUT_MS = 1000;
+  // Header before the payload: AA AA, flags, length, command (0x14 frames),
+  // with the routing pair before the command in 0x16 frames: 5 or 7. Set per
+  // frame in frameBuffer.
+  var payload = 5;
+  var requests = 0;
+  var awaitingReply = false;
+  var requestTime = 0;
+  var startDistance = null;
+
+  function setBleDelegate(_bleDelegate) {
+    bleDelegate = _bleDelegate;
+  }
+
+  // Called once notifications are on (onDescriptorWrite), then on each reply.
+  function sendRequest() {
+    if (bleDelegate == null) {
+      return;
+    }
+    requests++;
+    // Set before the write: if it throws, the watchdog sends it again.
+    awaitingReply = true;
+    requestTime = System.getTimer();
+    bleDelegate.sendInmotionRequest(
+      requests % STATS_EVERY == 0 ? reqStats : reqLive
+    );
+  }
+
+  // Called from compute().
+  function watchdog() {
+    if (requests == 0 || !awaitingReply || !eucData.paired) {
+      return;
+    }
+    var elapsed = System.getTimer() - requestTime;
+    if (elapsed > REPLY_TIMEOUT_MS || elapsed < 0) {
+      sendRequest();
+    }
+  }
+
+  function reset() {
+    requests = 0;
+    awaitingReply = false;
+  }
+
+  // The wheel escapes 0xAA and 0xA5 in the frame body as A5 AA / A5 A5. Left
+  // in, an escaped byte shifts every later field one byte along.
+  function unescape(frame) {
+    var out = new [0]b;
+    var size = frame.size();
+    for (var i = 0; i < size; i++) {
+      if (
+        i >= 2 &&
+        frame[i] == 0xa5 &&
+        i + 1 < size &&
+        (frame[i + 1] == 0xaa || frame[i + 1] == 0xa5)
+      ) {
+        i++;
+      }
+      out.add(frame[i]);
+    }
+    return out;
+  }
+
+  function s16(frame, offset) {
+    return frame.decodeNumber(Lang.NUMBER_FORMAT_SINT16, {
+      :offset => payload + offset,
+      :endianness => Lang.ENDIAN_LITTLE,
+    });
+  }
+
+  // V9/V11Y/V12S/V13/V14/P6 layout. eucData.model is the advertised name
+  // before its "-" (a V12S calls itself "V12S-..." but is set to wheelBrand 4
+  // by riders following the V12 label, as in the watch app).
+  function isNarrowLayout() {
+    return eucData.wheelBrand == 5 || eucData.model.equals("V12S");
+  }
+
+  // _bleDelegate is unused (requests go through the one set by setBleDelegate):
+  // it keeps the watch app's signature, which the shared vector tests call.
+  function frameBuffer(_bleDelegate, value) {
+    var frame = unescape(value);
+    var size = frame.size();
+    // A frame starts with AA AA, then 14 (legacy) or 16 (official app: the
+    // routing pair, then the command; only the main board's replies, 21 02,
+    // carry these layouts). Anything else (the rest of a frame some wheels
+    // send in more notifications, a battery pack's reply) is not decoded.
+    if (size < 7 || frame[0] != 0xaa || frame[1] != 0xaa) {
+      return;
+    }
+    if (frame[2] == 0x14) {
+      payload = 5;
+    } else if (frame[2] == 0x16 && frame[4] == 0x21 && frame[5] == 0x02) {
+      payload = 7;
+    } else {
+      return;
+    }
+    var command = frame[payload - 1];
+    if (command == 0x84 && size >= payload + 10) {
+      eucData.voltage =
+        frame
+          .decodeNumber(Lang.NUMBER_FORMAT_UINT16, {
+            :offset => payload,
+            :endianness => Lang.ENDIAN_LITTLE,
+          })
+          .toFloat() / 100.0;
+      eucData.current = s16(frame, 2) / 100.0;
+      // 0.01 km/h in a signed 16-bit value: up to 327.67 km/h. No cap, a
+      // V13/V14 goes past 100 km/h (the header and command are checked above).
+      eucData.speed = s16(frame, isNarrowLayout() ? 8 : 4).abs() / 100.0;
+      // V11/V12: PWM at payload 8. Past the cut on the narrow layout (14).
+      if (!isNarrowLayout()) {
+        var pwm = s16(frame, 8).abs() / 100.0;
+        if (pwm < 100.0) {
+          eucData.hPWM = pwm;
+        }
+      }
+    } else if (command == 0x91 && size >= payload + 4) {
+      eucData.totalDistance =
+        frame.decodeNumber(Lang.NUMBER_FORMAT_UINT32, {
+          :offset => payload,
+          :endianness => Lang.ENDIAN_LITTLE,
+        }) / 100.0;
+      if (startDistance == null) {
+        startDistance = eucData.totalDistance;
+      }
+      eucData.tripDistance = eucData.totalDistance - startDistance;
+    }
+    if (awaitingReply) {
+      awaitingReply = false;
+      sendRequest();
+    }
   }
 }

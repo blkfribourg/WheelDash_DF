@@ -2,6 +2,7 @@
     <string id="AppName">WheelDash DF</string>
     <!-- Strings, that are used in Connect IQ Settings menu, like 
         one you see in Garmin Express or Garmin Connect Mobile -->
+    <string id="settingsUrl">Settings JSON Url (experimental)</string>
     <string id="debugView">Debug View</string>
     <string id="drawLines">Draw separation lines</string>
     <string id="logoFill">Logo fill coords list</string>
@@ -13,14 +14,22 @@
     <string id="font">Field value font</string>
     <string id="font0">Roboto</string>
     <string id="font1">Rajdhani</string>
+    <string id="vibeIntensity">Alarms vibration intensity</string>
+    <string id="motorbikeHeadset">Alternative audio alarms (motorbikeHeadset)</string>
+    <string id="useRadar">Varia radar (or supported ANT+ radar)</string>
+    
     <string id="logoOffsetx">Logo offset x</string>
     <string id="logoOffsety">Logo offset y</string>
     <string id="wheelBrand0">Gotway/Begode</string>
-    <string id="wheelBrand1">Leaperkim</string>
+    <string id="wheelBrand1">Leaperkim/NOSFET</string>
     <string id="wheelBrand2">Kingsong</string>
     <string id="wheelBrand3">Kingsong (old)</string>
+    <string id="wheelBrand4">InMotion V11 (fw1.4)/V12 HS/HT/PRO (experimental)</string>
+    <string id="wheelBrand5">InMotion V11Y/V12S/V13/V14/V9/P6 (experimental)</string>
+    
+    
 
-    <string id="profile">Profile to use</string>
+    <string id="defaultProfile">Profile to use</string>
     <string id="profile0">Last used profile</string>
     <string id="profile1">Profile 1</string>      
     <string id="profile2">Profile 2</string>
@@ -37,6 +46,16 @@
     <string id="wheelBrand_p1">Wheel brand (profile1)</string>
     <string id="wheelBrand_p2">Wheel brand (profile2)</string>
     <string id="wheelBrand_p3">Wheel brand (profile3)</string>
+
+
+	<string id="alarmThreshold_PWM_p1">Percentage of PWM that trigger 1st alarm (Profile 1)</string>
+    <string id="alarmThreshold_PWM_p2">Percentage of PWM that trigger 1st alarm (Profile 2)</string>
+    <string id="alarmThreshold_PWM_p3">Percentage of PWM that trigger 1st alarm (Profile 3)</string>
+    <string id="alarmThreshold2_PWM_p1">Percentage of PWM that trigger 2nd alarm (Profile 1)</string>
+    <string id="alarmThreshold2_PWM_p2">Percentage of PWM that trigger 2nd alarm (Profile 2)</string>
+    <string id="alarmThreshold2_PWM_p3">Percentage of PWM that trigger 2nd alarm (Profile 3)</string>
+
+
     <string id="currentCorrection_p1">Current correction type (profile1)</string>
     <string id="currentCorrection_p2">Current correction type (profile2)</string>
     <string id="currentCorrection_p3">Current correction type (profile3)</string>
@@ -50,6 +69,9 @@
     <string id="begodeCF_p1">Begode with custom firmware (use hardware PWM) (profile1)</string>
     <string id="begodeCF_p2">Begode with custom firmware (use hardware PWM) (profile2)</string>
     <string id="begodeCF_p3">Begode with custom firmware (use hardware PWM) (profile3)</string>
+    <string id="enableBeep_p1">Enable connection beep (LK/NOSFET) (profile1)</string>
+    <string id="enableBeep_p2">Enable connection beep (LK/NOSFET) (profile2)</string>
+    <string id="enableBeep_p3">Enable connection beep (LK/NOSFET) (profile3)</string>
 
     <string id="speedCorrectionFactor_p1">Speed Correction Factor, to adjust wheel reported speed (profile1)</string>
     <string id="speedCorrectionFactor_p2">Speed Correction Factor, to adjust wheel reported speed (profile2)</string>
@@ -73,76 +95,103 @@
     <string id="alarmThreshold_PWM_p2">Percentage of PWM that trigger an alarm (profile2)</string>
     <string id="alarmThreshold_PWM_p3">Percentage of PWM that trigger an alarm (profile3)</string>
 
-    <string id="alarmThreshold_PWM_ErrorMessage">Value out of range</string>
+
     <string id="alarmThreshold_speed_p1">Speed that trigger an alarm (profile1)</string>
     <string id="alarmThreshold_speed_p2">Speed that trigger an alarm (profile2)</string>
     <string id="alarmThreshold_speed_p3">Speed that trigger an alarm (profile3)</string>
 
-    <string id="alarmThreshold_speed_ErrorMessage">Value out of range</string>
+
     <string id="alarmThreshold_temp_p1">Temperature that trigger an alarm (profile1)</string>
     <string id="alarmThreshold_temp_p2">Temperature that trigger an alarm (profile2)</string>
     <string id="alarmThreshold_temp_p3">Temperature that trigger an alarm (profile3)</string>
-    <string id="alarmThreshold_temp_ErrorMessage">Value out of range</string>
 
-   <string id="debugMode">Enable Debug Mode (view)</string>
+    <string id="minCellVolt_p1">Minimum cell voltage (profile1)</string>
+    <string id="minCellVolt_p2">Minimum cell voltage (profile2)</string>
+    <string id="minCellVolt_p3">Minimum cell voltage (profile3)</string>
+
+
+    <string id="debugMode">Enable Debug Mode (view)</string>
+    <string id="displayNorth">Display North orientation (red triangle)</string>
+    <string id="displayWind">Display Wind bearing (blue triangle)</string>
+
+    <string id="convertToMiles_p1">Convert to Miles (Profile 1)</string>
+    <string id="convertToMiles_p2">Convert to Miles (Profile 2)</string>
+    <string id="convertToMiles_p3">Convert to Miles (Profile 3)</string>
+    <string id="convertToFahrenheit">Convert to Fahrenheit</string>
+
+    <string id="variaCloseAlarmDistThr">Varia close distance alarm threshold</string>
+    <string id="variaFarAlarmDistThr">Varia far distance alarm threshold</string>
+    
+    <string id="dataSource">Data source</string>
+    <string id="dataSource0">Wheel (Bluetooth)</string>
+    <string id="dataSource1">WheelLife phone app (live data for displays)</string>
+    <string id="wheelLifeUrl">WheelLife key</string>
+    <string id="wheelLifeUrlPrompt">The key from WheelLife: Settings, Live data for displays (pasting the whole address also works)</string>
+    <string id="dataSource2">DarknessBot phone app</string>
+    <string id="dataSource3">EUC World phone app</string>
+    <string id="useEngo">ActiveView Engo support</string>
+    <string id="engoTouch">Switch view mode</string>    
+    <string id="engoTouch0">Gesture (proximity sensor)</string>
+    <string id="engoTouch1">Capacitive Button</string>
+    
+    
     <!-- FIT Strings-->
-
     <string id="speed_graph_label">Speed</string>
     <string id="speed_label">Speed</string>
-    <string id="speed_units_kmh">km/h</string>
-    <string id="speed_units_mph">mph</string>
+    <string id="speed_unit">kmh/mph</string>
     <string id="pwm_graph_label">PWM</string>
     <string id="pwm_label">PWM</string>
-    <string id="pwm_units"></string>
     <string id="voltage_graph_label">Voltage</string>
     <string id="voltage_label">Voltage</string>
-    <string id="voltage_units">V</string>
+    <string id="voltage_unit">V</string>
     <string id="current_graph_label">Current</string>
     <string id="current_label">Current</string>
-    <string id="current_units">A</string>
+    <string id="current_unit">A</string>
     <string id="power_graph_label">Motor power</string>
     <string id="power_label">Motor power</string>
-    <string id="power_units">W</string>
+    <string id="power_unit">W</string>
     <string id="temperature_graph_label">MB Temperature</string>
     <string id="temperature_label">MB Temperature</string>
-    <string id="temperature_units">°C</string>
+    <string id="temperature_unit">°C/F</string>
     <string id="tripDistance_label">Trip distance</string>
-    <string id="distanceUnits_km">km</string>
-    <string id="distanceUnits_miles">miles</string>
+    <string id="distanceunit">km/m</string>
+    <string id="no_unit"> </string>
+    <string id="percentagePerDist_unit">%/km</string>
     <string id="maxSpeed_label">Session max speed</string>
-    
     <string id="maxPWM_label">Session max PWM</string>
-    
-    <string id="percentage_units">%</string>
+    <string id="percentage_unit">%</string>
     <string id="maxCurrent_label">Session max current</string>
-  
     <string id="maxPower_label">Session max power</string>
-   
     <string id="maxTemperature_label">Session max temp.</string>
     <string id="minTemperature_label">Session min temp.</string>
-
     <string id="avgSpeed_label">Session average speed</string>
-    
+    <string id="avgMvSpeed_label">Session average moving speed</string>
     <string id="avgCurrent_label">Session average current</string>
-    <string id="avgCurrent_units">A</string>
     <string id="avgPower_label">Session average power</string>
-    <string id="avgPower_units">W</string>
-  
-    <string id="runnintTime_units">s</string>
-
+    <string id="runnintTime_unit">s</string>
     <string id="minVoltage_label">Session min voltage</string>
     <string id="maxVoltage_label">Session max voltage</string>
     <string id="minBattery_label">Session min battery %</string>
     <string id="maxBattery_label">Session max battery %</string>
     <string id="EORBattery_label">End of ride battery %</string>
-
+    <string id="AvgUsedBattery_label">Battery used %/km</string>
+    <string id="VehRelativeSpd_label">Relative Approach Speed</string>
+    <string id="VehTotalCnt_label">Vehicle Count (Varia)</string>
     
+
+    <string id="fieldNB">Datafield-like view field number</string>
+   
+    <string id="fieldNB6">6</string>
+    <string id="fieldNB8">8</string>
+
     <string id="field1">field1</string>
-     <string id="field2">field2</string>
-      <string id="field3">field3</string>
-       <string id="field4">field4</string>
-        <string id="field5">field5</string>
-         <string id="field6">field6</string>
+    <string id="field2">field2</string>
+    <string id="field3">field3</string>
+    <string id="field4">field4</string>
+    <string id="field5">field5</string>
+    <string id="field6">field6</string>
+    <string id="field7">field7</string>
+    <string id="field8">field8</string>
          <string id="eucdata0">Speed</string>
          <string id="eucdata1">Voltage</string>
          <string id="eucdata2">Trip distance</string>
@@ -151,19 +200,27 @@
           <string id="eucdata5">Total Distance</string>
           <string id="eucdata6">PWM</string>
           <string id="eucdata7">Battery %</string>
-          <string id="eucdata8">Min temp.</string>
-          <string id="eucdata9">Max temp.</string>
-          <string id="eucdata10">Max speed</string>
-          <string id="eucdata11">Avg Speed</string>
-         <string id="eucdata12">Min Voltage</string>
-         <string id="eucdata13">Max Voltage</string>
-          <string id="eucdata14">Max Current</string>
-          <string id="eucdata15">Avg Current</string>
-          <string id="eucdata16">Min Battery</string>
-          <string id="eucdata17">Max Battery</string>
-          <string id="eucdata18">Avg Power</string>
-          <string id="eucdata19">Max Power</string>
-
+          <string id="eucdata8">Battery usag (%/km)</string>
+          <string id="eucdata9">Min temp.</string>
+          <string id="eucdata10">Max temp.</string>
+          <string id="eucdata11">Max speed</string>
+          <string id="eucdata12">Avg Speed</string>
+          <string id="eucdata13">Avg Moving Speed</string>
+          <string id="eucdata14">Min Voltage</string>
+          <string id="eucdata15">Max Voltage</string>
+          <string id="eucdata16">Max Current</string>
+          <string id="eucdata17">Avg Current</string>
+          <string id="eucdata18">Min Battery</string>
+          <string id="eucdata19">Max Battery</string>
+          <string id="eucdata20">Avg Power</string>
+          <string id="eucdata21">Max Power</string>
+          <string id="eucdata22">Nearest Vehicule Speed (varia)</string>
+          <string id="eucdata23">Nearest Vehicule Distance (varia)</string>
+          <string id="eucdata24">Vehicule Number (varia)</string>
+          <string id="eucdata25">Radar Voltage (varia)</string>
+          <string id="eucdata26">Current Time</string>
+          <string id="eucdata27">GPS Speed</string>
+           
 
 
 
