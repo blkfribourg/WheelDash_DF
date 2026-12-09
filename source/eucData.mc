@@ -48,8 +48,8 @@ module eucData {
   var wheelBrand=1;
   var paired = false;
   // Where the wheel data comes from: 0 = wheel over BLE, 1 = WheelLife phone
-  // app, 2 = DarknessBot phone app (see PhoneSource.mc). In 1 and 2 the DF never
-  // scans for / pairs with a wheel; "paired" then means "fresh phone message".
+  // app, 3 = EUC World phone app (see PhoneSource.mc). With a phone app the DF
+  // never scans for / pairs with a wheel; "paired" then means "fresh data".
   var dataSource = 0;
   // WheelLife "live data for displays" key (32 hex characters), or the whole
   // address shown by the app (http://<phone-ip>:8686/v1/telemetry?token=<key>).

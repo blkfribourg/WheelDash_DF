@@ -361,7 +361,6 @@
                 <settingConfig type="list">
                     <listEntry value="0">@Strings.dataSource0</listEntry>
                     <listEntry value="1">@Strings.dataSource1</listEntry>
-                    <listEntry value="2">@Strings.dataSource2</listEntry>
                     <listEntry value="3">@Strings.dataSource3</listEntry>
                 </settingConfig>
         </setting>

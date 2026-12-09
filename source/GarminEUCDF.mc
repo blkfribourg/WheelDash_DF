@@ -13,10 +13,6 @@ class GarminEUCDF extends WatchUi.DataField {
   // Engo glasses are enabled.
   var dfInitDone = false;
 
-  // Phone app message callback (WheelLife / DarknessBot data sources).
-  function onPhoneMessage(msg) as Void {
-    PhoneSource.onMessage(msg.data);
-  }
   var fill_logo;
   var empty_logo;
   var delay = 3;
@@ -850,13 +846,10 @@ class GarminEUCDF extends WatchUi.DataField {
       }
       // Initialize BLEDelegate once settings are loaded:
       System.println("initializing BLEDelegate");
-      if (eucData.dataSource < 0 || eucData.dataSource > 3) {
+      // 2 was DarknessBot, removed: its phone app sends its messages to its
+      // own app id, so they never reach this data field.
+      if (eucData.dataSource < 0 || eucData.dataSource > 3 || eucData.dataSource == 2) {
         eucData.dataSource = 0;
-      }
-      if (eucData.dataSource != 0) {
-        // Phone app as data source: no wheel scan/pairing, BLE is only used
-        // for the Engo glasses (if enabled).
-        PhoneSource.register(method(:onPhoneMessage));
       }
       if (
         (eucData.dataSource == 0 || eucData.useEngo == true) &&
@@ -1383,8 +1376,6 @@ class GarminEUCDF extends WatchUi.DataField {
         var srcName = "EUC World";
         if (eucData.dataSource == 1) {
           srcName = "WheelLife";
-        } else if (eucData.dataSource == 2) {
-          srcName = "DarknessBot";
         }
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();

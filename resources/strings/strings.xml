@@ -127,7 +127,6 @@
     <string id="dataSource1">WheelLife phone app (live data for displays)</string>
     <string id="wheelLifeUrl">WheelLife key</string>
     <string id="wheelLifeUrlPrompt">The key from WheelLife: Settings, Live data for displays (pasting the whole address also works)</string>
-    <string id="dataSource2">DarknessBot phone app</string>
     <string id="dataSource3">EUC World phone app</string>
     <string id="useEngo">ActiveView Engo support</string>
     <string id="engoTouch">Switch view mode</string>    

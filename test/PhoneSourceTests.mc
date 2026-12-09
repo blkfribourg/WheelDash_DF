@@ -2,7 +2,7 @@ import Toybox.Lang;
 import Toybox.Test;
 using Toybox.System;
 
-// Phone-app data sources (WheelLife string protocol, DarknessBot dictionary).
+// Phone-app data sources.
 (:test)
 module PhoneSourceTests {
   function resetState() as Void {
@@ -95,41 +95,6 @@ module PhoneSourceTests {
     ok = ok && k.equals(PhoneSource.wheelLifeToken(k)); // bare key pasted
     ok = ok && PhoneSource.wheelLifeToken("http://192.168.1.20:8686/v1/telemetry") == null;
     ok = ok && PhoneSource.wheelLifeToken(null) == null;
-    return ok;
-  }
-
-  (:test)
-  function darknessBotApplies(logger as Logger) as Boolean {
-    resetState();
-    var d = {
-      "connected" => 1,
-      "speed" => 32.5,
-      "voltage" => 84.1,
-      "current" => 12.0,
-      "temperature" => 41.0,
-      "pwm" => 48.0,
-      "battery" => 77.0,
-      "distance" => 3.5,
-      "totalMileage" => 1200.0,
-    };
-    var ok = PhoneSource.applyDarknessBot(d);
-    ok = ok && eucData.speed == 32.5f && eucData.voltage == 84.1f;
-    ok = ok && eucData.current == 12.0f && eucData.temperature == 41.0f;
-    ok = ok && eucData.hPWM == 48.0f && eucData.battery == 77.0f;
-    ok = ok && eucData.tripDistance == 3.5f && eucData.totalDistance == 1200.0f;
-    ok = ok && eucData.hasVoltage && eucData.hasTemp;
-    resetState();
-    return ok;
-  }
-
-  (:test)
-  function darknessBotDisconnectedAndMissing(logger as Logger) as Boolean {
-    resetState();
-    var ok = !PhoneSource.applyDarknessBot({ "connected" => 2, "speed" => 10.0 });
-    ok = ok && eucData.speed == 0.0;
-    ok = ok && PhoneSource.applyDarknessBot({ "connected" => 1, "speed" => 10.0 });
-    ok = ok && !eucData.hasVoltage && !eucData.hasTemp && !eucData.hasBatt;
-    resetState();
     return ok;
   }
 

@@ -5,7 +5,6 @@ using Toybox.System;
 // Wheel data coming from a phone app instead of the wheel's BLE frames.
 //
 //   eucData.dataSource == 1 : WheelLife   (polled over HTTP, "live data for displays")
-//   eucData.dataSource == 2 : DarknessBot (phone app message, Dictionary)
 //   eucData.dataSource == 3 : EUC World   (polled over HTTP)
 //
 // All of them write into the same eucData raw variables the BLE decoders use (speed in
@@ -18,9 +17,6 @@ using Toybox.System;
 //    displays, port 8686, /v1/telemetry). The user pastes the address shown
 //    there, key included. Use 127.0.0.1 as host: Garmin Connect only allows
 //    plain http to localhost.
-//  - DarknessBot: documented in github.com/ILYA2606/DarknessBotGarmin README.
-//    Only wheel-related keys are used; phone/app keys (settings.*, units, the
-//    wheel's own limits) are ignored.
 module PhoneSource {
   // No valid data for this long -> data is considered stale.
   const STALE_MS = 6000;
@@ -32,7 +28,7 @@ module PhoneSource {
 
   // Alarm the phone app reports, from the last reply: [kind, text] with kind
   // one of EUCAlarms.APP_*. Only WheelLife and EUC World's 8281 server send
-  // alarms; the 8080 API and DarknessBot have none.
+  // alarms; the 8080 API has none.
   var appAlarm = [EUCAlarms.APP_NONE, ""];
 
   //! WheelLife "alarms" (names of the alarms active in the app, e.g.
@@ -111,20 +107,6 @@ module PhoneSource {
     }
     var age = System.getTimer() - lastRxTime;
     return age >= 0 && age < STALE_MS;
-  }
-
-  //! Register for phone app messages. Safe to call on devices without support.
-  function register(callback) as Void {
-    if (eucData.dataSource != 2) {
-      return; // WheelLife and EUC World are polled, they do not push messages
-    }
-    if (Communications has :registerForPhoneAppMessages) {
-      try {
-        Communications.registerForPhoneAppMessages(callback);
-      } catch (e instanceof Lang.Exception) {
-        // not available for this app type / device
-      }
-    }
   }
 
   // ---------------------------------------------------------------- EUC World
@@ -399,16 +381,6 @@ module PhoneSource {
     return true;
   }
 
-  //! Entry point for every PhoneAppMessage.data (DarknessBot).
-  function onMessage(data) as Void {
-    if (eucData.dataSource == 2 && data instanceof Dictionary) {
-      if (applyDarknessBot(data)) {
-        lastRxTime = System.getTimer();
-        hasData = true;
-      }
-    }
-  }
-
   //! Value (Number/Float/Long/Double or numeric String) -> Float, else null.
   function toNum(x) {
     if (x == null) {
@@ -552,58 +524,6 @@ module PhoneSource {
     var trip = wheelLifeValue(fields, "tripKm");
     if (trip != null) {
       eucData.tripDistance = trip;
-    }
-    return true;
-  }
-
-  // -------------------------------------------------------------- DarknessBot
-
-  //! Store a DarknessBot message in eucData. False if it carries no usable
-  //! data (wheel disconnected).
-  function applyDarknessBot(d as Dictionary) as Boolean {
-    var connected = toNum(d.get("connected"));
-    if (connected != null && connected != 1) {
-      // 2 = transport disconnected: nothing to show, go back to "waiting".
-      lastRxTime = null;
-      hasData = false;
-      return false;
-    }
-    var spd = toNum(d.get("speed"));
-    if (spd != null) {
-      eucData.speed = spd;
-    }
-    var v = toNum(d.get("voltage"));
-    eucData.hasVoltage = v != null;
-    if (v != null) {
-      eucData.voltage = v;
-    }
-    var c = toNum(d.get("current"));
-    eucData.hasCurrent = c != null;
-    if (c != null) {
-      eucData.current = c;
-    }
-    var t = toNum(d.get("temperature")); // mainboard, always in C
-    eucData.hasTemp = t != null;
-    if (t != null) {
-      eucData.temperature = t;
-    }
-    var pwm = toNum(d.get("pwm"));
-    eucData.hasPWM = pwm != null;
-    if (pwm != null) {
-      eucData.hPWM = pwm;
-    }
-    var batt = toNum(d.get("battery"));
-    eucData.hasBatt = batt != null;
-    if (batt != null) {
-      eucData.battery = batt;
-    }
-    var trip = toNum(d.get("distance"));
-    if (trip != null) {
-      eucData.tripDistance = trip;
-    }
-    var total = toNum(d.get("totalMileage"));
-    if (total != null) {
-      eucData.totalDistance = total;
     }
     return true;
   }
